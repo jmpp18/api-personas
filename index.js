@@ -14,6 +14,46 @@ const pool = new Pool({
     rejectUnauthorized: false,
   },
 });
+app.put("/personas/:id", async (req, res) => {
+  try {
+    const {
+      nombre,
+      codigo_7,
+      numero_identidad
+    } = req.body;
+
+    const resultado = await pool.query(
+      `
+      UPDATE personas
+      SET
+        nombre = $1,
+        codigo_7 = $2,
+        numero_identidad = $3
+      WHERE id = $4
+      RETURNING *
+      `,
+      [
+        nombre,
+        codigo_7,
+        numero_identidad,
+        req.params.id
+      ]
+    );
+
+    if (resultado.rows.length === 0) {
+      return res.status(404).json({
+        mensaje: "Persona no encontrada"
+      });
+    }
+
+    res.json(resultado.rows[0]);
+
+  } catch (error) {
+    res.status(500).json({
+      error: error.message
+    });
+  }
+});
 
 // Cloudinary
 cloudinary.config({
