@@ -1,0 +1,6 @@
+$kind: http-request
+name: https://api-personas-xqdl.onrender.com/personas
+description: ""
+url: https://api-personas-xqdl.onrender.com/personas
+method: GET
+order: 2000

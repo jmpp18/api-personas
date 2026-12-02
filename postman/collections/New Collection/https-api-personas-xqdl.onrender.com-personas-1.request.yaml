@@ -1,0 +1,47 @@
+$kind: http-request
+name: https://api-personas-xqdl.onrender.com/personas
+description: ""
+url: https://api-personas-xqdl.onrender.com/personas?nombre&codigo_7&numero_identidad&foto
+method: POST
+queryParams:
+  - key: nombre
+    value: null
+    disabled: false
+    description: ""
+  - key: codigo_7
+    value: null
+    disabled: false
+    description: ""
+  - key: numero_identidad
+    value: null
+    disabled: false
+    description: ""
+  - key: foto
+    value: null
+    disabled: false
+    description: ""
+body:
+  type: formdata
+  content:
+    - type: text
+      key: nombre
+      value: Elsa pato
+      description: ""
+      disabled: false
+    - type: text
+      key: codigo_7
+      value: "0952214"
+      description: ""
+      disabled: false
+    - type: text
+      key: numero_identidad
+      value: "1008341254"
+      description: ""
+      disabled: false
+    - type: file
+      key: foto
+      src:
+        - /C:/Users/user/Downloads/fotos prueva/usuario 10.jpg
+      description: ""
+      disabled: false
+order: 3000
